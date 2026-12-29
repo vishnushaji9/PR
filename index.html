@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f6f7f4" />
+    <meta name="description" content="A calmer way to plan your study, fitness, and everyday goals." />
+    <title>ProjectMotive — Make room for progress</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <div id="auth-screen" class="auth-screen">
+      <a class="brand auth-brand" href="#" aria-label="ProjectMotive home">
+        <span class="brand-mark">p.</span><span>project<span class="brand-light">motive</span></span>
+      </a>
+      <main class="auth-card">
+        <div class="eyebrow"><span class="status-dot"></span> YOUR NEXT CHAPTER STARTS HERE</div>
+        <h1 id="auth-title">Good things take<br />a little <span>planning.</span></h1>
+        <p class="auth-copy">A personal space for the goals you care about—and the small steps that get you there.</p>
+        <form id="auth-form">
+          <label for="auth-name" id="name-label" class="hidden">Your name</label>
+          <input id="auth-name" class="hidden" name="name" autocomplete="name" placeholder="Your name" />
+          <label for="auth-email">Email address</label>
+          <input id="auth-email" name="email" type="email" autocomplete="username" placeholder="you@example.com" required />
+          <label for="auth-password">Password</label>
+          <input id="auth-password" name="password" type="password" autocomplete="current-password" placeholder="At least 8 characters" minlength="8" required />
+          <p id="auth-error" class="form-error" aria-live="polite"></p>
+          <button class="button button-primary auth-submit" id="auth-submit" type="submit">Sign in <span aria-hidden="true">→</span></button>
+        </form>
+        <p class="auth-switch"><span id="auth-switch-text">New to ProjectMotive?</span> <button id="auth-switch" type="button">Create an account</button></p>
+        <p class="local-note"><span aria-hidden="true">◈</span> Your profile and plans are saved on this device.</p>
+      </main>
+      <div class="auth-footer">A little more intention. A lot more you.</div>
+    </div>
+
+    <div id="app-shell" class="app-shell hidden">
+      <aside class="sidebar" id="sidebar">
+        <a class="brand sidebar-brand" href="#" aria-label="ProjectMotive dashboard">
+          <span class="brand-mark">p.</span><span>project<span class="brand-light">motive</span></span>
+        </a>
+        <div class="workspace-label">WORKSPACE</div>
+        <nav class="main-nav" aria-label="Main navigation">
+          <button class="nav-link active" data-page="overview"><span class="nav-icon">⌂</span> Overview</button>
+          <button class="nav-link" data-page="tasks"><span class="nav-icon">▤</span> All tasks <span class="nav-count" id="task-count">0</span></button>
+          <button class="nav-link" data-page="progress"><span class="nav-icon">↗</span> Progress</button>
+        </nav>
+        <div class="sidebar-divider"></div>
+        <div class="workspace-label category-heading">YOUR PILLARS <button id="sidebar-add-task" aria-label="Add task">+</button></div>
+        <nav class="category-nav" aria-label="Task categories">
+          <button class="category-link" data-category="Study"><span class="category-dot study"></span> Study</button>
+          <button class="category-link" data-category="Gym"><span class="category-dot gym"></span> Gym</button>
+          <button class="category-link" data-category="Running"><span class="category-dot running"></span> Running</button>
+          <button class="category-link" data-category="Diet"><span class="category-dot diet"></span> Diet</button>
+          <button class="category-link" data-category="Personal"><span class="category-dot personal"></span> Personal</button>
+        </nav>
+        <div class="sidebar-bottom">
+          <div class="sidebar-quote"><span class="quote-mark">“</span><p>Consistency is quieter than motivation. It still gets you there.</p><span class="quote-credit">A NOTE TO YOURSELF</span></div>
+          <button class="profile-button" id="profile-button">
+            <span class="avatar" id="profile-avatar">P</span>
+            <span class="profile-copy"><strong id="profile-name">Your profile</strong><small>Personal space</small></span>
+            <span class="profile-menu-icon">···</span>
+          </button>
+        </div>
+      </aside>
+
+      <main class="main-content">
+        <header class="topbar">
+          <button class="mobile-menu" id="mobile-menu" aria-label="Open navigation">☰</button>
+          <div class="breadcrumb"><span>Workspace</span><span class="crumb-slash">/</span><strong id="breadcrumb-current">Overview</strong></div>
+          <div class="topbar-actions"><span class="today-label" id="today-label"></span><button class="button button-primary top-add" id="top-add-task"><span>+</span> New task</button></div>
+        </header>
+
+        <section id="page-overview" class="page active-page">
+          <div class="welcome-row">
+            <div><div class="eyebrow"><span class="status-dot"></span> <span id="welcome-date">YOUR SPACE, YOUR PACE</span></div><h1 id="welcome-title">Good morning<span class="title-period">.</span></h1><p class="page-subtitle">A little progress adds up. What matters today?</p></div>
+            <div class="week-chip"><span class="week-chip-icon">✳</span><span><strong id="week-complete">0</strong><small>tasks this week</small></span></div>
+          </div>
+
+          <div class="overview-grid">
+            <section class="panel today-panel">
+              <div class="section-heading"><div><div class="eyebrow">YOUR DAY</div><h2>Today’s focus</h2></div><button class="text-button" data-go="tasks">See all <span>→</span></button></div>
+              <div class="day-progress"><div class="progress-track"><span id="today-progress-bar"></span></div><span id="today-progress-label">0 of 0 done</span></div>
+              <div class="task-list" id="today-task-list"></div>
+              <button class="add-inline" id="inline-add-task"><span>+</span> Add a task for today</button>
+            </section>
+
+            <section class="panel focus-panel">
+              <div class="section-heading"><div><div class="eyebrow">A LITTLE SPACE TO FOCUS</div><h2>Focus session</h2></div><span class="focus-spark">✳</span></div>
+              <p class="focus-description">One thing at a time. Take a breath, then begin.</p>
+              <div class="timer-wrap"><svg class="timer-ring" viewBox="0 0 160 160" aria-hidden="true"><circle class="timer-track" cx="80" cy="80" r="71"></circle><circle id="timer-progress" class="timer-progress" cx="80" cy="80" r="71"></circle></svg><div class="timer-center"><span id="timer-display">25:00</span><small id="timer-status">READY WHEN YOU ARE</small></div></div>
+              <div class="timer-controls"><button class="button button-primary timer-start" id="timer-toggle">Start focus</button><button class="timer-reset" id="timer-reset" aria-label="Reset timer">↺</button></div>
+              <div class="timer-duration"><button class="duration-option selected" data-minutes="25">25 min</button><button class="duration-option" data-minutes="50">50 min</button><span>·</span><span>Pomodoro</span></div>
+            </section>
+          </div>
+
+          <div class="overview-grid lower-grid">
+            <section class="panel progress-panel">
+              <div class="section-heading"><div><div class="eyebrow">SHOWING UP COUNTS</div><h2>This week</h2></div><button class="text-button" data-go="progress">Full report <span>→</span></button></div>
+              <div class="week-chart" id="week-chart" aria-label="Tasks completed each day this week"></div>
+              <div class="chart-legend"><span><i class="legend-dot"></i> Tasks completed</span><span id="weekly-total">0 completed this week</span></div>
+            </section>
+            <section class="panel pillars-panel">
+              <div class="section-heading"><div><div class="eyebrow">BALANCE, YOUR WAY</div><h2>Your pillars</h2></div><button class="text-button" data-go="tasks">Explore <span>→</span></button></div>
+              <div class="pillar-list" id="pillar-list"></div>
+            </section>
+          </div>
+        </section>
+
+        <section id="page-tasks" class="page">
+          <div class="page-title-row"><div><div class="eyebrow"><span class="status-dot"></span> MAKE IT HAPPEN</div><h1 id="tasks-heading">All your tasks<span class="title-period">.</span></h1><p class="page-subtitle">Small steps. Meaningful momentum.</p></div><button class="button button-primary" id="tasks-add-task">+ Add a task</button></div>
+          <div class="task-toolbar"><div class="filter-tabs" id="filter-tabs"><button class="filter-tab active" data-filter="all">All</button><button class="filter-tab" data-filter="active">To do</button><button class="filter-tab" data-filter="completed">Completed</button></div><label class="search-wrap"><span aria-hidden="true">⌕</span><input id="task-search" type="search" placeholder="Find a task..." aria-label="Find a task" /></label></div>
+          <div class="tasks-page-list panel" id="all-task-list"></div>
+        </section>
+
+        <section id="page-progress" class="page">
+          <div class="page-title-row"><div><div class="eyebrow"><span class="status-dot"></span> LOOK HOW FAR YOU’VE COME</div><h1>Your progress<span class="title-period">.</span></h1><p class="page-subtitle">Every small step deserves to be counted.</p></div><div class="period-toggle"><button class="period-option active" data-period="week">This week</button><button class="period-option" data-period="month">This month</button></div></div>
+          <div class="stats-grid" id="stats-grid"></div>
+          <section class="panel report-panel"><div class="section-heading"><div><div class="eyebrow" id="report-eyebrow">YOUR WEEK, IN MOTION</div><h2 id="report-title">A week of showing up</h2></div></div><div class="report-chart" id="report-chart"></div><div class="chart-legend"><span><i class="legend-dot"></i> Tasks completed</span><span id="report-total"></span></div></section>
+          <section class="panel category-report"><div class="section-heading"><div><div class="eyebrow">THE WHOLE PICTURE</div><h2>Progress by pillar</h2></div></div><div id="category-progress-list"></div></section>
+        </section>
+
+        <footer class="app-footer"><span>Made for your kind of progress.</span><span>One day at a time <span class="footer-spark">✳</span></span></footer>
+      </main>
+    </div>
+
+    <div class="modal-backdrop hidden" id="task-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <form class="task-modal" id="task-form">
+        <div class="modal-top"><div><div class="eyebrow"><span class="status-dot"></span> A SMALL STEP FORWARD</div><h2 id="modal-title">Add a task</h2></div><button class="modal-close" id="modal-close" type="button" aria-label="Close">×</button></div>
+        <label for="task-title">What would you like to do?</label><input id="task-title" name="title" maxlength="90" placeholder="e.g. Review chapter three" required />
+        <label for="task-notes">A note to yourself <span class="optional">(optional)</span></label><textarea id="task-notes" name="notes" rows="2" maxlength="240" placeholder="Add a little context or a reminder..."></textarea>
+        <div class="form-row"><div><label for="task-category">Pillar</label><select id="task-category" name="category"><option>Study</option><option>Gym</option><option>Running</option><option>Diet</option><option>Personal</option></select></div><div><label for="task-date">When</label><input id="task-date" name="date" type="date" required /></div></div>
+        <div class="form-row"><div><label for="task-time">Time <span class="optional">(optional)</span></label><input id="task-time" name="time" type="time" /></div><div><label for="task-duration">Duration</label><select id="task-duration" name="duration"><option value="">Not set</option><option value="15">15 minutes</option><option value="25">25 minutes</option><option value="30">30 minutes</option><option value="45">45 minutes</option><option value="60">1 hour</option><option value="90">1.5 hours</option><option value="120">2 hours</option></select></div></div>
+        <p id="task-form-error" class="form-error" aria-live="polite"></p>
+        <div class="modal-actions"><button class="button button-quiet" id="modal-cancel" type="button">Cancel</button><button class="button button-primary" id="modal-save" type="submit">Add to my plan <span>→</span></button></div>
+      </form>
+    </div>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>
